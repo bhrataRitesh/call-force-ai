@@ -94,7 +94,7 @@ export default function DashboardPage() {
                     data.kpis.net_profit >= 0 ? 'text-emerald-400' : 'text-rose-400'
                   }`}
                 >
-                  ${data.kpis.net_profit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  ₹{data.kpis.net_profit.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </div>
                 <div className="mt-1 text-xs text-[#94a3b8]">
                   Margin: {data.kpis.margin_pct}%
@@ -115,13 +115,13 @@ export default function DashboardPage() {
                 <div>
                   <div className="text-xs text-[#94a3b8]">Total Revenue (All Time)</div>
                   <div className="mt-1 text-xl font-semibold text-[#38bdf8]">
-                    ${data.kpis.total_revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    ₹{data.kpis.total_revenue.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
                 <div className="text-right">
                   <div className="text-xs text-[#94a3b8]">Total Cost</div>
                   <div className="mt-1 text-xl font-semibold text-[#818cf8]">
-                    ${data.kpis.total_cost?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                    ₹{data.kpis.total_cost?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                   </div>
                 </div>
               </div>
@@ -169,12 +169,12 @@ export default function DashboardPage() {
                       <div key={m.month} className="flex-1 flex flex-col items-center gap-1.5 group">
                         <div className="w-full flex items-end justify-center gap-1 h-[185px]">
                           <div
-                            title={`${m.month} Revenue: $${m.revenue.toFixed(2)}`}
+                            title={`${m.month} Revenue: ₹${m.revenue.toFixed(2)}`}
                             style={{ height: `${revH}px` }}
                             className="w-3.5 bg-[#38bdf8] rounded-t-sm"
                           />
                           <div
-                            title={`${m.month} Cost: $${m.cost.toFixed(2)}`}
+                            title={`${m.month} Cost: ₹${m.cost.toFixed(2)}`}
                             style={{ height: `${costH}px` }}
                             className="w-3.5 bg-[#818cf8] rounded-t-sm"
                           />

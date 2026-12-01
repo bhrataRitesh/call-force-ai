@@ -90,7 +90,7 @@ export default function PackagesPage() {
                 <span className="font-semibold text-sm">{p.name}</span>
                 <StatusBadge status={p.status} />
               </div>
-              <div className="mt-2 text-2xl font-semibold text-[#38bdf8]">${(p.price_cents / 100).toFixed(2)}</div>
+              <div className="mt-2 text-2xl font-semibold text-[#38bdf8]">₹{(p.price_cents / 100).toFixed(2)}</div>
               <div className="text-xs text-[#94a3b8] mt-0.5">{Number(p.credits_given).toLocaleString()} credits</div>
               {p.description && <p className="text-xs text-[#64748b] mt-2">{p.description}</p>}
             </div>
@@ -147,7 +147,7 @@ export default function PackagesPage() {
                   <tr key={pur.id}>
                     <td className="p-3 font-medium">{pur.organization?.name || '-'}</td>
                     <td className="p-3">{pur.credit_package?.name || '-'}</td>
-                    <td className="p-3">${(pur.amount_cents / 100).toFixed(2)}</td>
+                    <td className="p-3">₹{(pur.amount_cents / 100).toFixed(2)}</td>
                     <td className="p-3">{Number(pur.credits_added).toLocaleString()}</td>
                     <td className="p-3 font-mono text-[11px] text-[#94a3b8]">{pur.stripe_session_id || '-'}</td>
                     <td className="p-3"><StatusBadge status={pur.status} /></td>

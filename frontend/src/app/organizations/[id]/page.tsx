@@ -140,7 +140,7 @@ function OrganizationDetailInner() {
               <div className="text-right">
                 <div className="text-xs text-[#94a3b8]">Wallet Balance</div>
                 <div className="text-2xl font-semibold text-[#38bdf8]">
-                  ${Number(detail.organization.wallet_balance).toFixed(2)}
+                  ₹{Number(detail.organization.wallet_balance).toFixed(2)}
                 </div>
               </div>
 
@@ -153,7 +153,7 @@ function OrganizationDetailInner() {
                   >
                     {packages.map((p) => (
                       <option key={p.id} value={p.id}>
-                        {p.name} (${(p.price_cents / 100).toFixed(0)} / {Number(p.credits_given)} cr)
+                        {p.name} (₹{(p.price_cents / 100).toFixed(0)} / {Number(p.credits_given)} cr)
                       </option>
                     ))}
                   </select>
@@ -213,7 +213,7 @@ function OrganizationDetailInner() {
                     {detail.purchases.map((p) => (
                       <tr key={p.id}>
                         <td className="py-2">{p.credit_package?.name || '-'}</td>
-                        <td className="py-2">${(p.amount_cents / 100).toFixed(2)}</td>
+                        <td className="py-2">₹{(p.amount_cents / 100).toFixed(2)}</td>
                         <td className="py-2">{Number(p.credits_added).toFixed(0)}</td>
                         <td className="py-2"><StatusBadge status={p.status} /></td>
                       </tr>
@@ -245,8 +245,8 @@ function OrganizationDetailInner() {
                       <td className="py-2">{t.agent?.name || '-'}</td>
                       <td className="py-2">{t.direction}</td>
                       <td className="py-2">{t.duration_seconds}s</td>
-                      <td className="py-2 font-mono">${Number(t.cost).toFixed(4)}</td>
-                      <td className="py-2 font-mono">${Number(t.revenue).toFixed(4)}</td>
+                      <td className="py-2 font-mono">₹{Number(t.cost).toFixed(4)}</td>
+                      <td className="py-2 font-mono">₹{Number(t.revenue).toFixed(4)}</td>
                       <td className="py-2"><StatusBadge status={t.status} /></td>
                     </tr>
                   ))}

@@ -37,7 +37,7 @@ class SendMonthlyFinanceReportJob implements ShouldQueue
         $margin = $revenue > 0 ? round(($profit / $revenue) * 100, 2) : 0.0;
 
         $body = sprintf(
-            "Call Force AI — Monthly Finance Summary (%s)\nCalls: %d\nRevenue: $%.2f\nCost: $%.2f\nNet Profit: $%.2f (%.2f%%)",
+            "Call Force AI — Monthly Finance Summary (%s)\nCalls: %d\nRevenue: ₹%.2f\nCost: ₹%.2f\nNet Profit: ₹%.2f (%.2f%%)",
             $this->month,
             (int) ($summary->total_calls ?? 0),
             $revenue,

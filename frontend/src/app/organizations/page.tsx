@@ -300,7 +300,7 @@ export default function OrganizationsPage() {
                   <td className="p-3">
                     <StatusBadge status={org.deleted_at ? 'trashed' : org.status} />
                   </td>
-                  <td className="p-3 font-mono text-[#f1f5f9]">${Number(org.wallet_balance).toFixed(2)}</td>
+                  <td className="p-3 font-mono text-[#f1f5f9]">₹{Number(org.wallet_balance).toFixed(2)}</td>
                   <td className="p-3">{org.agents_count}</td>
                   <td className="p-3 text-[11px] text-[#94a3b8]">
                     {[org.has_sms && 'SMS', org.has_call_transfer && 'Transfer', org.has_caller_memory && 'Memory']

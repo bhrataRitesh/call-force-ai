@@ -117,16 +117,16 @@ export default function FinancePage() {
           </div>
           <div className="bg-[#1e293b] border border-[#334155] rounded-lg p-3">
             <div className="text-[11px] text-[#94a3b8]">Revenue</div>
-            <div className="text-lg font-semibold text-[#38bdf8]">${ledger.summary.total_revenue.toFixed(2)}</div>
+            <div className="text-lg font-semibold text-[#38bdf8]">₹{ledger.summary.total_revenue.toFixed(2)}</div>
           </div>
           <div className="bg-[#1e293b] border border-[#334155] rounded-lg p-3">
             <div className="text-[11px] text-[#94a3b8]">Cost</div>
-            <div className="text-lg font-semibold text-[#818cf8]">${ledger.summary.total_cost.toFixed(2)}</div>
+            <div className="text-lg font-semibold text-[#818cf8]">₹{ledger.summary.total_cost.toFixed(2)}</div>
           </div>
           <div className="bg-[#1e293b] border border-[#334155] rounded-lg p-3">
             <div className="text-[11px] text-[#94a3b8]">Net Profit</div>
             <div className={`text-lg font-semibold ${ledger.summary.net_profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-              ${ledger.summary.net_profit.toFixed(2)}
+              ₹{ledger.summary.net_profit.toFixed(2)}
             </div>
           </div>
           <div className="bg-[#1e293b] border border-[#334155] rounded-lg p-3">
@@ -186,10 +186,10 @@ export default function FinancePage() {
                       <td className="p-3 font-medium">{row.organization?.name || '-'}</td>
                       <td className="p-3 text-[#94a3b8]">{row.agent?.name || '-'}</td>
                       <td className="p-3">{row.duration_seconds}s</td>
-                      <td className="p-3 font-mono">${Number(row.cost).toFixed(4)}</td>
-                      <td className="p-3 font-mono">${Number(row.revenue).toFixed(4)}</td>
+                      <td className="p-3 font-mono">₹{Number(row.cost).toFixed(4)}</td>
+                      <td className="p-3 font-mono">₹{Number(row.revenue).toFixed(4)}</td>
                       <td className={`p-3 font-mono ${p >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                        {p >= 0 ? '+' : ''}${p.toFixed(4)}
+                        {p >= 0 ? '+' : ''}₹{p.toFixed(4)}
                       </td>
                       <td className="p-3"><StatusBadge status={row.status} /></td>
                     </tr>
@@ -226,10 +226,10 @@ export default function FinancePage() {
                 <tr key={row.organization_id} className="hover:bg-[#0f172a]/40">
                   <td className="p-3 font-medium">{row.organization_name}</td>
                   <td className="p-3">{row.total_calls.toLocaleString()}</td>
-                  <td className="p-3 font-mono">${row.total_cost.toFixed(2)}</td>
-                  <td className="p-3 font-mono">${row.total_revenue.toFixed(2)}</td>
+                  <td className="p-3 font-mono">₹{row.total_cost.toFixed(2)}</td>
+                  <td className="p-3 font-mono">₹{row.total_revenue.toFixed(2)}</td>
                   <td className={`p-3 font-mono ${row.profit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                    ${row.profit.toFixed(2)}
+                    ₹{row.profit.toFixed(2)}
                   </td>
                   <td className="p-3 font-mono">{row.margin_pct}%</td>
                 </tr>
