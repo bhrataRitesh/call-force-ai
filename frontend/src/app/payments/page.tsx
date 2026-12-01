@@ -60,9 +60,9 @@ export default function PaymentsPage() {
   return (
     <AdminShell>
       <div className="mb-5">
-        <h1 className="text-xl font-semibold">Payments &amp; Stripe Gateway</h1>
+        <h1 className="text-xl font-semibold">Payments &amp; Razorpay Gateway</h1>
         <p className="text-xs text-[#94a3b8]">
-          Keys are encrypted at rest via Laravel Crypt::encryptString(). API responses only expose masked values.
+          Razorpay Test Mode keys are encrypted at rest via Laravel Crypt::encryptString(). API responses only expose masked values.
         </p>
       </div>
 
@@ -77,11 +77,11 @@ export default function PaymentsPage() {
             <span className="font-medium text-[#38bdf8]">{settings?.is_test_mode ? 'Test Mode' : 'Live Mode'}</span>
           </div>
           <div className="flex justify-between py-2 border-b border-[#334155]">
-            <span className="text-[#94a3b8]">Publishable Key</span>
+            <span className="text-[#94a3b8]">Razorpay Key ID</span>
             <span className="font-mono">{settings?.publishable_key_masked || 'Not configured'}</span>
           </div>
           <div className="flex justify-between py-2 border-b border-[#334155]">
-            <span className="text-[#94a3b8]">Secret Key</span>
+            <span className="text-[#94a3b8]">Razorpay Key Secret</span>
             <span className="font-mono">{settings?.secret_key_masked || 'Not configured'}</span>
           </div>
           <div className="flex justify-between py-2">
@@ -92,22 +92,22 @@ export default function PaymentsPage() {
 
         {isSuperAdmin && (
           <form onSubmit={handleSave} className="bg-[#1e293b] border border-[#334155] rounded-lg p-5 space-y-3 text-xs">
-            <h2 className="text-sm font-semibold">Rotate / Update Stripe Keys</h2>
+            <h2 className="text-sm font-semibold">Rotate / Update Razorpay Keys</h2>
             <div>
-              <label className="block text-[#94a3b8] mb-1">Publishable Key</label>
-              <input value={publishableKey} onChange={(e) => setPublishableKey(e.target.value)} placeholder="pk_test_..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
+              <label className="block text-[#94a3b8] mb-1">Razorpay Key ID</label>
+              <input value={publishableKey} onChange={(e) => setPublishableKey(e.target.value)} placeholder="rzp_test_..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
             </div>
             <div>
-              <label className="block text-[#94a3b8] mb-1">Secret Key</label>
-              <input type="password" value={secretKey} onChange={(e) => setSecretKey(e.target.value)} placeholder="sk_test_..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
+              <label className="block text-[#94a3b8] mb-1">Razorpay Key Secret</label>
+              <input type="password" value={secretKey} onChange={(e) => setSecretKey(e.target.value)} placeholder="Key Secret..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
             </div>
             <div>
               <label className="block text-[#94a3b8] mb-1">Webhook Signing Secret</label>
-              <input type="password" value={webhookSecret} onChange={(e) => setWebhookSecret(e.target.value)} placeholder="whsec_..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
+              <input type="password" value={webhookSecret} onChange={(e) => setWebhookSecret(e.target.value)} placeholder="Webhook Secret..." className="w-full px-2.5 py-1.5 rounded bg-[#0f172a] border border-[#334155] font-mono" />
             </div>
             <label className="flex items-center gap-2 pt-1">
               <input type="checkbox" checked={isTestMode} onChange={(e) => setIsTestMode(e.target.checked)} />
-              Stripe Test Mode Enabled
+              Razorpay Test Mode Enabled
             </label>
             <button type="submit" className="px-4 py-2 rounded-md bg-[#38bdf8] text-[#0f172a] font-semibold">
               Save Encrypted Keys

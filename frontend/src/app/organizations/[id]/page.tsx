@@ -161,7 +161,7 @@ function OrganizationDetailInner() {
                     onClick={handleCheckout}
                     className="px-3 py-1.5 rounded-md bg-[#38bdf8] text-[#0f172a] text-xs font-semibold hover:bg-[#7dd3fc]"
                   >
-                    Buy Credit Package (Stripe Test)
+                    Buy Credit Package (Razorpay Test)
                   </button>
                 </div>
               )}

@@ -11,9 +11,10 @@ use App\Http\Controllers\Api\OrganizationController;
 use App\Http\Controllers\Api\PaymentController;
 use Illuminate\Support\Facades\Route;
 
-// Public auth & Stripe webhook endpoints
+// Public auth & payment webhook endpoints
 Route::post('/auth/login', [AuthController::class, 'login']);
 Route::post('/auth/verify-2fa', [AuthController::class, 'verify2fa']);
+Route::post('/webhooks/razorpay', [PaymentController::class, 'handleWebhook']);
 Route::post('/webhooks/stripe', [PaymentController::class, 'handleWebhook']);
 
 // Protected Super-Admin Panel API

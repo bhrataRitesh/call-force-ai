@@ -52,11 +52,11 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $gateway = PaymentGatewaySetting::firstOrNew(['provider' => 'stripe']);
+        $gateway = PaymentGatewaySetting::firstOrNew(['provider' => 'razorpay']);
         if (! $gateway->exists) {
             $gateway->setEncryptedKeys(
-                'pk_demo_callforce_test_1234',
-                'sk_demo_callforce_test_5678',
+                'rzp_test_demo_callforce_1234',
+                'rzp_secret_demo_callforce_5678',
                 'whsec_demo_callforce_test_9012'
             );
             $gateway->is_test_mode = true;
