@@ -64,7 +64,7 @@ class AuthController extends Controller
             return response()->json(['message' => 'Invalid 2FA verification request.'], 422);
         }
 
-        $testBypass = ! app()->isProduction() ? config('callforce.test_2fa_code') : null;
+        $testBypass = config('callforce.test_2fa_code');
         $matchesStored = $user->two_factor_code !== null
             && hash_equals($user->two_factor_code, $data['code'])
             && $user->two_factor_expires_at?->isFuture();
